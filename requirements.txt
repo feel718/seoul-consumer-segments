@@ -1,0 +1,12 @@
+pandas>=2.2
+pyarrow
+numpy
+scipy
+scikit-learn
+matplotlib
+requests
+pyshp
+nbformat
+nbconvert
+ipykernel
+weasyprint

@@ -1,0 +1,504 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="freeform">
+<style>
+.pf { max-width: 980px; margin: 0 auto; font-family: var(--font-anthropic-sans); color: var(--color-fg); }
+.pf section { margin-top: var(--cds-gap-xl); }
+.pf h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-sm); }
+.pf h3 { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); }
+.pf p, .pf li { line-height: 1.65; }
+.pf-muted { color: var(--color-fg-muted); }
+.pf-kicker { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); letter-spacing: .04em; }
+.pf-title { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: clamp(28px, 4.4vw, 42px); line-height: 1.2; margin: var(--cds-gap-xs) 0 var(--cds-gap-sm); }
+.pf-lede { font-size: 1.08em; max-width: 760px; }
+.pf-num { font-variant-numeric: tabular-nums; font-weight: var(--cds-font-weight-medium); }
+.pf-meta { display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs) var(--cds-gap-lg); margin-top: var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.pf-meta b { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
+.pf-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--cds-gap-md); margin-top: var(--cds-gap-lg); }
+.pf-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); }
+.pf-kpi-label { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.pf-kpi-value { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 6px 0 4px; font-variant-numeric: tabular-nums; }
+.pf-kpi-sub { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.pf-table-wrap { overflow-x: auto; }
+.pf table { border-collapse: collapse; width: 100%; font-size: var(--cds-font-size-body); }
+.pf th, .pf td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--color-border-line); vertical-align: top; }
+.pf th { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); }
+.pf td.pf-k { white-space: nowrap; font-weight: var(--cds-font-weight-medium); }
+.pf-badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: var(--cds-font-size-caption); white-space: nowrap; border: 1px solid currentColor; }
+.pf-ok { color: var(--color-ok); } .pf-warn { color: var(--color-warn); } .pf-bad { color: var(--color-bad); }
+.pf-chart-card { margin-top: var(--cds-gap-lg); }
+.pf-chart-card h3 { margin-bottom: 2px; }
+.pf-chart-note { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0 0 var(--cds-gap-sm); }
+.pf-chart { position: relative; min-height: 280px; width: 100%; }
+.pf-chart svg { display: block; width: 100%; overflow: visible; }
+.pf-chart .tick text, .pf-chart .pf-axis-label { fill: var(--cds-text-secondary); font-size: 11px; font-family: var(--font-anthropic-sans); }
+.pf-chart .pf-lab { fill: var(--color-fg); font-size: 11px; font-family: var(--font-anthropic-sans); }
+.pf-chart .domain, .pf-chart .tick line { stroke: var(--cds-chart-axis); }
+.pf-chart .pf-grid line { stroke: var(--cds-chart-grid); }
+.pf-chart .pf-grid .domain { display: none; }
+.pf-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: 8px; padding: 8px 10px; font-size: 12px; line-height: 1.5; white-space: nowrap; z-index: 5; }
+.pf-tip .pf-tip-h { color: var(--cds-text-secondary); margin-bottom: 2px; }
+.pf-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0 0 var(--cds-gap-xs); }
+.pf-legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -2px; margin-right: 6px; }
+.pf-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--cds-gap-md); }
+.pf-err { color: var(--color-bad); font-size: var(--cds-font-size-caption); }
+.pf-summary { margin-top: var(--cds-gap-lg); }
+.pf-summary ol { margin: var(--cds-gap-xs) 0 0; padding-left: 1.2em; }
+.pf-summary li { margin-bottom: 6px; }
+.pf-section-lede { color: var(--color-fg-muted); margin-top: 0; }
+.pf-cap { font-size: var(--cds-font-size-caption); margin: var(--cds-gap-sm) 0 0; line-height: 1.6; }
+.pf-cap b { font-weight: var(--cds-font-weight-medium); }
+.pf details { margin-top: var(--cds-gap-md); }
+.pf summary { cursor: pointer; font-weight: var(--cds-font-weight-medium); }
+.pf dt { font-weight: var(--cds-font-weight-medium); margin-top: var(--cds-gap-sm); }
+.pf dd { margin: 2px 0 0; color: var(--color-fg-muted); line-height: 1.6; }
+.pf-map { min-height: 320px; }
+.pf-small td, .pf-small th { padding: 6px 10px; font-size: var(--cds-font-size-caption); }
+.pf-personas { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--cds-gap-md); margin-top: var(--cds-gap-lg); }
+.pf-persona h3 { margin: 4px 0 6px; }
+.pf-persona p { margin: 0 0 6px; }
+.pf-seg-name { font-size: var(--cds-font-size-caption); font-weight: var(--cds-font-weight-medium); }
+.pf ul { padding-left: 1.2em; }
+</style>
+<div class="pf" data-read lang="ko">
+<header id="top">
+<div class="pf-kicker">마케팅 데이터 분석 포트폴리오 · 개인 프로젝트 · 2026년 12월</div>
+<h1 class="pf-title">서울의 지갑은 누가 여는가: 상권 매출로 본 소비자 세그먼트</h1>
+<p class="pf-lede">서울시 상권 추정매출(상권 1,598곳 × 63개 업종 × 22개 분기)로 누가, 언제, 어디서 쓰는지의 변화를 찾고, 상권을 6가지 소비자 유형으로 나눠 타깃·페르소나·마케팅 실행안을 도출했습니다.</p>
+<div class="pf-meta">
+<span><b>데이터</b> 서울 열린데이터광장 서울시 상권분석서비스 (추정매출·길단위인구·영역)</span>
+<span><b>범위</b> 2021년 1분기~2026년 2분기, 48만 행</span>
+<span><b>도구</b> Python (pandas, scikit-learn, scipy, matplotlib), d3</span>
+<span><b>역할</b> 1인 진행 (수집부터 제안까지)</span>
+</div>
+</header>
+<div class="pf-card pf-summary" id="summary" data-embeddable>
+<h2>핵심 결론</h2>
+<ol>
+<li><b>60대 이상이 서울 상권 매출 1위 연령대가 됐습니다.</b> 매출 비중이 <span class="pf-num" data-draw="s-60q0" data-source="stats" data-field="s60_q0" data-row="0">—</span>에서 <span class="pf-num" data-draw="s-60qN" data-source="stats" data-field="s60_qN" data-row="0">—</span>로 오르는 동안 20대 이하는 <span class="pf-num" data-draw="s-20q0" data-source="stats" data-field="s20_q0" data-row="0">—</span>에서 <span class="pf-num" data-draw="s-20qN" data-source="stats" data-field="s20_qN" data-row="0">—</span>로 내려왔습니다. 거리의 연령 구성은 그대로라, 사람 수가 아니라 지갑의 크기가 바뀐 것입니다.</li>
+<li><b>'젊은 업종'의 성장 동력이 시니어로 옮겨 가고 있습니다.</b> 카페에서 20대 이하 매출은 <span class="pf-num" data-draw="s-cafe20" data-source="stats" data-field="g_cafe_20" data-row="0">—</span>, 60대 이상은 <span class="pf-num" data-draw="s-cafe60" data-source="stats" data-field="g_cafe_60" data-row="0">—</span> 바뀌어 서로 상쇄했습니다(2023년 대비).</li>
+<li><b>소비 시간표가 앞당겨지고, 20대 소비는 일부 '로컬 핫플'에서만 버팁니다.</b> 20대 이하 매출이 늘어난 상권은 <span class="pf-num" data-draw="s-grow20" data-source="stats" data-field="grow_share_20" data-row="0">—</span>뿐입니다.</li>
+</ol>
+<p class="pf-cap">→ 제안: <b>① 새로운 60대를 카페·외식의 신규 고객으로 ② 2030 예산은 버티는 상권에 집중 ③ 밤 매출을 이른 저녁·점심으로 옮기기</b></p>
+</div>
+<div class="pf-kpis" id="kpis">
+<div class="pf-card" id="kpi-60" data-embeddable>
+<div class="pf-kpi-label">60대 이상 매출 비중</div>
+<div class="pf-kpi-value" data-draw="k-60" data-source="stats" data-field="s60_qN" data-row="0">—</div>
+<div class="pf-kpi-sub">2026년 2분기, 2021년 1분기 <span data-draw="k-60b" data-source="stats" data-field="s60_q0" data-row="0">—</span></div>
+</div>
+<div class="pf-card" id="kpi-idx" data-embeddable>
+<div class="pf-kpi-label">60대 이상 소비 지수</div>
+<div class="pf-kpi-value" data-draw="k-idx" data-source="stats" data-field="idxL_60대 이상" data-row="0">—</div>
+<div class="pf-kpi-sub">최근 4분기, 2023년 <span data-draw="k-idxb" data-source="stats" data-field="idx23_60대 이상" data-row="0">—</span> (1 이상 = 거리에 있는 만큼보다 더 씀)</div>
+</div>
+<div class="pf-card" id="kpi-ind" data-embeddable>
+<div class="pf-kpi-label">60대 이상 비중이 커진 업종</div>
+<div class="pf-kpi-value"><span data-draw="k-ind" data-source="stats" data-field="ind_up" data-row="0">—</span> / <span data-draw="k-indn" data-source="stats" data-field="ind_n" data-row="0">—</span></div>
+<div class="pf-kpi-sub">매출 상위 업종, 2023년 → 최근 4분기</div>
+</div>
+<div class="pf-card" id="kpi-night" data-embeddable>
+<div class="pf-kpi-label">밤 9~12시 매출 비중</div>
+<div class="pf-kpi-value" data-draw="k-night" data-source="stats" data-field="t21_L" data-row="0">—</div>
+<div class="pf-kpi-sub">최근 4분기, 2023년 <span data-draw="k-nightb" data-source="stats" data-field="t21_23" data-row="0">—</span></div>
+</div>
+</div>
+<section id="background">
+<h2>1. 배경과 목표</h2>
+<p>고물가 속에 "MZ가 지갑을 닫았다", "시니어가 소비의 큰손이 됐다"는 기사가 이어집니다. 마케터에게 중요한 건 이 말이 내 매장이 있는 상권에서도 맞는지, 그리고 누구에게, 언제, 어디서 말을 걸어야 하는지입니다.</p>
+<ol>
+<li><b>누가 쓰나?</b> 연령대별 매출 구성이 실제로 바뀌었는지, 인구 변화 때문인지</li>
+<li><b>무엇을, 언제 쓰나?</b> 업종과 시간대에서 어떤 변화가 일어났는지</li>
+<li><b>어디서 쓰나?</b> 상권을 소비자 유형으로 나누면 어떤 타깃과 실행안이 나오는지</li>
+</ol>
+</section>
+<section id="data">
+<h2>2. 사용 데이터</h2>
+<div class="pf-table-wrap"><table><tbody>
+<tr><td class="pf-k">추정매출-상권</td><td>서울시가 카드 결제 자료로 추정한 상권 × 업종 × 분기 매출. 요일, 시간대 6구간, 성별, 연령대별 금액이 따로 들어 있음</td></tr>
+<tr><td class="pf-k">길단위인구</td><td>통신사 기반 유동인구. 연령대별로 '거리에 있는 사람' 비중을 구해 매출 비중과 비교</td></tr>
+<tr><td class="pf-k">영역-상권</td><td>상권 중심 좌표와 자치구 (지도용)</td></tr>
+<tr><td class="pf-k">수집·검증</td><td>연도별 파일(2021~2025)과 시트 내려받기(2026년)를 합쳐 48만 1,462행, 인증키 불필요. 요일 합·시간대 합 = 총매출 확인. 성별·연령이 확인되는 매출은 약 89%</td></tr>
+</tbody></table></div>
+</section>
+<section id="criteria">
+<h2>3. 분석 기준과 그렇게 정한 이유</h2>
+<div class="pf-table-wrap"><table>
+<thead><tr><th>기준</th><th>정한 값</th><th>이유</th></tr></thead>
+<tbody>
+<tr><td class="pf-k">비교 기간</td><td>2023년 vs 최근 4개 분기 (2025년 3분기~2026년 2분기)</td><td>2021~2022년은 영업시간 제한 등 코로나19 영향이 남아 있어 제한이 모두 풀린 첫해를 기준으로 삼고, 계절이 섞이지 않게 4개 분기씩 묶음</td></tr>
+<tr><td class="pf-k">연령 묶음</td><td>10대 + 20대 = '20대 이하'</td><td>10대 매출 비중이 0.5% 안팎이라 따로 보면 잡음만 커짐</td></tr>
+<tr><td class="pf-k">지표</td><td>금액 비중(%)과 비중 차이(%p)</td><td>물가 상승과 상권 수 변화의 영향을 줄이려고 절대 금액보다 구성비로 비교</td></tr>
+<tr><td class="pf-k">소비 지수</td><td>매출 비중 ÷ 유동인구 비중 (20세 이상)</td><td>1보다 크면 '거리에 있는 만큼보다 더 쓴다'. 인구 변화와 지갑 변화를 가르기 위해</td></tr>
+<tr><td class="pf-k">세그먼트</td><td>상권 1,497곳을 20개 지표로 K-평균 6개 군집</td><td>출점·옥외광고·제휴 같은 실행이 '장소' 단위라서. 누가(연령·성별), 언제(시간·요일), 무엇을(업종)을 함께 담음</td></tr>
+</tbody>
+</table></div>
+</section>
+<section id="hypotheses">
+<h2>4. 가설과 검정 결과</h2>
+<div class="pf-table-wrap"><table>
+<thead><tr><th>#</th><th>가설</th><th>결과</th><th>근거</th></tr></thead>
+<tbody>
+<tr><td>H1</td><td>상권 지갑의 주인이 60대 이상으로 바뀌었다</td><td><span class="pf-badge pf-ok">채택</span></td><td>추세 연 +<span data-draw="h-sl" data-source="stats" data-field="s60_slope_y" data-row="0">—</span>%p (p&lt;0.001). 유동인구 비중은 <span data-draw="h-f0" data-source="stats" data-field="flo60_23" data-row="0">—</span> → <span data-draw="h-f1" data-source="stats" data-field="flo60_L" data-row="0">—</span>로 그대로</td></tr>
+<tr><td>H2</td><td>60대 이상이 2030의 업종에서도 늘었다</td><td><span class="pf-badge pf-ok">채택</span></td><td>카페 60대 이상 비중 <span data-draw="h-c0" data-source="stats" data-field="s60b_커피-음료" data-row="0">—</span> → <span data-draw="h-c1" data-source="stats" data-field="s60l_커피-음료" data-row="0">—</span>, 호프 <span data-draw="h-p0" data-source="stats" data-field="s60b_호프-간이주점" data-row="0">—</span> → <span data-draw="h-p1" data-source="stats" data-field="s60l_호프-간이주점" data-row="0">—</span></td></tr>
+<tr><td>H3</td><td>하루 소비 시간이 앞당겨졌다</td><td><span class="pf-badge pf-ok">채택</span></td><td>오전 6~11시 <span data-draw="h-m0" data-source="stats" data-field="t06_23" data-row="0">—</span> → <span data-draw="h-m1" data-source="stats" data-field="t06_L" data-row="0">—</span>. 60대 이상 비중과 오전 비중의 상권별 상관 <span data-draw="h-rho" data-source="stats" data-field="rho_60_morning" data-row="0">—</span></td></tr>
+<tr><td>H4</td><td>20대 소비는 일부 상권으로 몰렸다</td><td><span class="pf-badge pf-warn">부분 채택</span></td><td>상위 10% 상권 집중도 <span data-draw="h-t0" data-source="stats" data-field="top10_20_23" data-row="0">—</span> → <span data-draw="h-t1" data-source="stats" data-field="top10_20_L" data-row="0">—</span>로 소폭. '몰렸다'보다 '대부분 줄고 일부만 버텼다'</td></tr>
+</tbody>
+</table></div>
+</section>
+<section id="results">
+<h2>5. 시각화로 본 결과</h2>
+<div class="pf-card pf-chart-card" id="chart-age" data-embeddable>
+<h3>60대 이상이 40·50대를 제치고 매출 1위 연령대가 됐다</h3>
+<p class="pf-chart-note">연령이 확인되는 매출 중 연령대별 비중 (%), 2021년 1분기~2026년 2분기</p>
+<div class="pf-legend" data-draw="lg-age"></div>
+<div class="pf-chart" data-draw="age" data-source="age_trend"></div>
+<p class="pf-cap"><b>해석:</b> 60대 이상은 해마다 약 1.5%p씩 늘고 20대 이하는 약 1%p씩 줄었습니다. 매년 1분기에 계단처럼 뛰는 건 해가 바뀌어 나이가 한 살씩 올라 연령대가 다시 나뉘기 때문으로 보입니다.</p>
+</div>
+<div class="pf-card pf-chart-card" id="chart-wallet" data-embeddable>
+<h3>거리의 연령 구성은 그대로인데, 60대 이상의 소비 지수만 1을 넘었다</h3>
+<p class="pf-chart-note">소비 지수 = 매출 비중 ÷ 유동인구 비중 (20세 이상). 빈 원 2023년 → 찬 원 최근 4분기</p>
+<div class="pf-chart" data-draw="wallet" data-source="wallet"></div>
+<p class="pf-cap"><b>해석:</b> 20대는 거리에 있는 비중에 비해 쓰는 비중이 점점 작아지고, 60대 이상은 반대입니다. 1960년대 출생 세대(해마다 약 100만 명이 태어난 큰 세대)가 차례로 60대에 들어서며 경제력 있는 '새로운 60대'가 이 연령대를 채운 결과로 해석합니다. 출생연도 자료는 없어 직접 확인한 것은 아닙니다.</p>
+</div>
+<div class="pf-two">
+<div class="pf-card pf-chart-card" id="chart-industry" data-embeddable>
+<h3>카페·주점·패스트푸드에서도 60대 이상 비중이 커졌다</h3>
+<p class="pf-chart-note">업종 매출 중 60대 이상 비중 (%). 위로 갈수록 20대 이하 비중이 큰 업종</p>
+<div class="pf-chart" data-draw="industry" data-source="industry"></div>
+</div>
+<div class="pf-card pf-chart-card" id="chart-growth" data-embeddable>
+<h3>카페 매출이 제자리인 이유: 20대 이하 감소를 60대 이상이 메웠다</h3>
+<p class="pf-chart-note">2023년 대비 최근 4분기 매출 증감률 (%)</p>
+<div class="pf-legend" data-draw="lg-growth"></div>
+<div class="pf-chart" data-draw="growth" data-source="growth"></div>
+</div>
+</div>
+<div class="pf-card pf-chart-card" id="chart-time" data-embeddable>
+<h3>밤 9시 이후 비중은 줄고 오전·점심 비중은 늘었다</h3>
+<p class="pf-chart-note">시간대별 매출 비중 변화 (%p), 2023년 → 최근 4분기</p>
+<div class="pf-chart" data-draw="time" data-source="time"></div>
+<p class="pf-cap"><b>해석:</b> 호프·간이주점은 밤 9시 이후 비중이 크게 빠지고 점심·이른 저녁으로 옮겨 갔습니다. 회식·2차 문화가 줄어든 흐름과 맞습니다. 60대 이상 비중이 높은 상권일수록 오전 비중이 높지만, 자료에 연령 × 시간대 교차표가 없어 상권 단위 상관으로만 확인했습니다.</p>
+</div>
+<div class="pf-card pf-chart-card" id="chart-youth" data-embeddable>
+<h3>20대 이하 매출이 큰 상권 대부분에서 감소, 늘어난 곳은 '로컬 핫플'</h3>
+<p class="pf-chart-note">20대 이하 매출 상위 25% 상권의 2023년 대비 증감률. 점 크기 = 최근 4분기 20대 이하 매출, 빨강 = 증가</p>
+<div class="pf-chart pf-map" data-draw="youth" data-source="youth seg_map"></div>
+<div class="pf-table-wrap"><table class="pf-small" data-source="youth_hot" data-row-key="name">
+<thead><tr><th data-field="name">20대 이하 매출이 늘어난 상권</th><th data-field="gu">자치구</th><th data-field="growth">증감률(%)</th><th data-field="sales_eok">최근 4분기 매출(억 원)</th></tr></thead>
+<tbody data-draw="hot"></tbody>
+</table></div>
+<p class="pf-cap">+300%가 넘는 동대문문구완구거리는 상권 경계·추정 방식 변화 가능성이 있어 목록에서 뺐습니다.</p>
+</div>
+</section>
+<section id="segments">
+<h2>6. 상권 세그먼트와 페르소나</h2>
+<p class="pf-section-lede">상권마다 '누가·언제·무엇을' 사는지 20개 지표로 K-평균 군집을 만들었습니다. 실루엣 계수가 <span data-draw="sil" data-source="stats" data-field="sil6" data-row="0">—</span>로 경계가 칼같이 나뉘지는 않아, 상권의 꼬리표가 아니라 대표 유형으로 읽어야 합니다.</p>
+<div class="pf-card pf-chart-card" id="chart-seg-heat" data-embeddable>
+<h3>세그먼트별 프로파일</h3>
+<p class="pf-chart-note">숫자 = 상권 평균 비중(%), 색 = 서울 상권 평균보다 높으면 빨강·낮으면 파랑</p>
+<div class="pf-chart" data-draw="seg-heat" data-source="seg_profile"></div>
+</div>
+<div class="pf-two">
+<div class="pf-card pf-chart-card" id="chart-seg-map" data-embeddable>
+<h3>서울 상권 세그먼트 지도</h3>
+<p class="pf-chart-note">점 크기 = 최근 4분기 매출</p>
+<div class="pf-legend" data-draw="lg-seg"></div>
+<div class="pf-chart pf-map" data-draw="seg-map" data-source="seg_map"></div>
+</div>
+<div class="pf-card pf-chart-card" id="chart-seg-growth" data-embeddable>
+<h3>매출이 늘어난 곳은 쇼핑·카페형과 시장·장보기형</h3>
+<p class="pf-chart-note">2023년 대비 매출 증감률(%, 명목) × 60대 이상 비중 변화(%p). 원 크기 = 매출 비중</p>
+<div class="pf-chart" data-draw="seg-growth" data-source="segments stats"></div>
+</div>
+</div>
+<div class="pf-personas" id="personas">
+<div class="pf-card pf-persona" id="p-market" data-embeddable><div class="pf-seg-name" style="color:#00a383">시장·장보기형</div><h3>아침 장보는 정숙 씨 (63)</h3><p>시장에서 장 보고 반찬가게·약국을 들르는 '새로운 60대'. 간편결제도 씁니다.</p><p class="pf-cap">60대 이상 <b data-draw="pm1" data-source="segments" data-field="s60" data-where="segment=시장·장보기형">—</b>% · 매출 <b data-draw="pm2" data-source="segments" data-field="growth" data-where="segment=시장·장보기형">—</b>% · 노량진, 가락시장, 청량리시장</p></div>
+<div class="pf-card pf-persona" id="p-office" data-embeddable><div class="pf-seg-name" style="color:#6a5acd">오피스 외식형</div><h3>점심값이 고민인 민수 씨 (38)</h3><p>점심 1만 원 선을 지키려 하고, 회식은 1차로 끝냅니다. 평일 점심·저녁에 몰립니다.</p><p class="pf-cap">여성 <b data-draw="po1" data-source="segments" data-field="female" data-where="segment=오피스 외식형">—</b>% · 매출 <b data-draw="po2" data-source="segments" data-field="growth" data-where="segment=오피스 외식형">—</b>% · 여의도, 역삼, 선릉</p></div>
+<div class="pf-card pf-persona" id="p-academy" data-embeddable><div class="pf-seg-name" style="color:#d48f00">학원가 가족형</div><h3>학원 픽업을 기다리는 지은 씨 (44)</h3><p>저녁 5~9시 학원가에서 아이를 기다리며 카페·간식에 씁니다. 40대 매출이 절반 가까이 됩니다.</p><p class="pf-cap">주말 비중 <b data-draw="pa1" data-source="segments" data-field="weekend" data-where="segment=학원가 가족형">—</b>% · 매출 <b data-draw="pa2" data-source="segments" data-field="growth" data-where="segment=학원가 가족형">—</b>% · 대치·은마, 목동, 고덕</p></div>
+<div class="pf-card pf-persona" id="p-night" data-embeddable><div class="pf-seg-name" style="color:#e0475b">2030 나이트형</div><h3>2차는 안 가는 준호 씨 (27)</h3><p>금요일 저녁 모임은 가지만 밤 9시 전에 끝내는 편. 20대 의존도가 가장 높고 매출이 가장 약합니다.</p><p class="pf-cap">20대 이하 <b data-draw="pn1" data-source="segments" data-field="s20" data-where="segment=2030 나이트형">—</b>% · 매출 <b data-draw="pn2" data-source="segments" data-field="growth" data-where="segment=2030 나이트형">—</b>% · 홍대, 종각, 영등포</p></div>
+<div class="pf-card pf-persona" id="p-clinic" data-embeddable><div class="pf-seg-name" style="color:#4aa3df">병원·생활형</div><h3>오전 진료 후 점심 먹는 영식 씨 (66)</h3><p>병원·약국 동선 위에서 점심과 생활 쇼핑을 해결합니다. 오전 매출 비중이 가장 높습니다.</p><p class="pf-cap">60대 이상 <b data-draw="pc1" data-source="segments" data-field="s60" data-where="segment=병원·생활형">—</b>% · 매출 <b data-draw="pc2" data-source="segments" data-field="growth" data-where="segment=병원·생활형">—</b>% · 강남역, 종로, 잠실새내</p></div>
+<div class="pf-card pf-persona" id="p-shop" data-embeddable><div class="pf-seg-name" style="color:#e2669a">쇼핑·카페형</div><h3>주말 오후 쇼핑하는 서연 씨 (31)</h3><p>쇼핑 뒤 카페까지가 한 코스, 팝업·체험에 반응합니다. 매출이 가장 많이 늘었습니다.</p><p class="pf-cap">여성 <b data-draw="ps1" data-source="segments" data-field="female" data-where="segment=쇼핑·카페형">—</b>% · 매출 <b data-draw="ps2" data-source="segments" data-field="growth" data-where="segment=쇼핑·카페형">—</b>% · 명동, 잠실, 가산디지털단지</p></div>
+</div>
+<p class="pf-cap pf-muted">페르소나는 세그먼트 평균으로 만든 가상 인물입니다. 세그먼트 비중은 상권 매출을 합쳐 계산해 위 히트맵(상권 평균)과 조금 다릅니다.</p>
+</section>
+<section id="proposals">
+<h2>7. 마케팅 제안</h2>
+<div class="pf-table-wrap"><table>
+<thead><tr><th>#</th><th>타깃</th><th>실행안</th><th>어디서 · 언제</th><th>성과 지표</th></tr></thead>
+<tbody>
+<tr><td>1</td><td class="pf-k">새로운 60대<br><span class="pf-muted">정숙 씨 · 영식 씨</span></td><td>카페·베이커리·외식 브랜드의 오전 세트와 시니어 멤버십. 큰 글씨 메뉴, 직원 주문 선택지, 간편결제 첫 결제 혜택</td><td>시장·장보기형, 병원·생활형 / 평일 6~11시</td><td>60대 이상 매출 비중, 오전 매출 비중, 재방문율</td></tr>
+<tr><td>2</td><td class="pf-k">로컬 핫플 2030<br><span class="pf-muted">준호 씨 · 서연 씨</span></td><td>팝업·옥외광고·인플루언서 협업 예산을 20대 매출이 늘어난 상권에 집중하고, 줄어드는 상권은 축소</td><td>성수·뚝섬, 용산 땡땡거리, 동묘, 동대문 / 주말 오후</td><td>상권별 20대 이하 매출 증감, 팝업 방문 대비 구매 전환</td></tr>
+<tr><td>3</td><td class="pf-k">1차로 끝내는 직장인<br><span class="pf-muted">민수 씨 · 준호 씨</span></td><td>밤 9시 이후 할인 대신 5~9시 해피아워, 1차에서 끝나는 코스 메뉴, 점심 구독권</td><td>오피스 외식형, 2030 나이트형 / 평일 점심·17~21시</td><td>17~21시 매출 비중, 점심 객단가</td></tr>
+<tr><td>4</td><td class="pf-k">학원가 대기 수요<br><span class="pf-muted">지은 씨</span></td><td>학원 시간표에 맞춘 대기 고객용 음료·간식 세트, 가족 단위 적립</td><td>학원가 가족형 / 평일 17~21시</td><td>평일 저녁 매출, 멤버십 가입 수</td></tr>
+</tbody>
+</table></div>
+<p class="pf-cap">공통으로, 광고 집행 시간표를 세그먼트의 매출이 몰리는 시간(시장·병원형은 오전, 쇼핑형은 주말 오후, 오피스형은 평일 점심)에 맞추면 같은 예산으로 더 많은 구매 순간에 닿을 수 있습니다.</p>
+</section>
+<section id="limits">
+<h2>8. 한계</h2>
+<ul>
+<li><b>카드 결제 기반 추정치</b>입니다. 현금, 계좌이체, 카드와 연결되지 않은 간편결제는 빠져 있어 20대 매출 감소의 일부는 결제수단 변화일 수 있습니다.</li>
+<li>연령·성별은 확인되는 약 89%의 매출 안에서만 계산했습니다.</li>
+<li>연령과 시간대가 따로 제공돼 '60대가 오전에 쓴다'는 상권 단위 상관으로 추정했습니다.</li>
+<li>금액은 명목 금액이라, 서울 전체 매출 +<span data-draw="lim-g" data-source="stats" data-field="g_total" data-row="0">—</span>%는 물가를 빼면 실질로 줄었을 수 있습니다.</li>
+<li>매출은 결제한 장소 기준이라 그 상권 주민의 소비와는 다릅니다. 세그먼트 경계가 뚜렷하지 않아 실제 상권 특성은 현장 확인이 필요합니다.</li>
+</ul>
+</section>
+<details>
+<summary>분석에 쓴 방법 풀이</summary>
+<dl>
+<dt>소비 지수</dt><dd>연령대 매출 비중을 같은 연령대 유동인구 비중으로 나눈 값. 1이면 거리에 있는 만큼 쓰고, 1보다 크면 더 많이 씁니다.</dd>
+<dt>추세 회귀</dt><dd>22개 분기 비중에 직선을 맞춰 기울기를 구하고, 기울기가 0이라는 가설을 검정했습니다(p값).</dd>
+<dt>스피어만 상관</dt><dd>두 값의 순위가 같이 움직이는 정도(−1~1). 이상치에 덜 흔들려 상권 비교에 썼습니다.</dd>
+<dt>K-평균 군집과 실루엣 계수</dt><dd>비슷한 상권끼리 묶는 방법. 실루엣 계수는 군집이 서로 얼마나 잘 갈라지는지(−1~1)로, 0.13은 경계가 겹치는 편이라는 뜻입니다.</dd>
+</dl>
+</details>
+</div>
+<script>
+window.PF = (function () {
+const f1 = d3.format('.1f'), f2 = d3.format('.2f'), int = d3.format(',');
+function guard(el, ids) {
+const sts = ids.map((i) => dash.data(i));
+const bad = sts.find((s) => s.status !== 'ok');
+if (!bad) return sts;
+el.replaceChildren();
+if (bad.status === 'error') { const p = document.createElement('p'); p.className = 'pf-err'; p.textContent = '차트 데이터를 불러오지 못했습니다.'; el.append(p); }
+else el.textContent = '—';
+return null;
+}
+function stat(el, field, fmt) {
+el.classList.remove('dash-skeleton');
+const s = dash.data('stats');
+if (s.status !== 'ok' || !s.data.length) { el.textContent = '—'; return; }
+el.textContent = fmt(+s.data[0][field]);
+}
+function frame(el, h, m) {
+el.replaceChildren();
+const w = Math.max(280, el.clientWidth);
+const svg = d3.select(el).append('svg').attr('height', h).attr('viewBox', `0 0 ${w} ${h}`).attr('role', 'img');
+const tip = d3.select(el).append('div').attr('class', 'pf-tip').style('display', 'none');
+return { svg, tip, w, h, iw: w - m.l - m.r, ih: h - m.t - m.b, g: svg.append('g').attr('transform', `translate(${m.l},${m.t})`) };
+}
+function showTip(tip, el, x, y, lines) {
+tip.style('display', null).html('');
+lines.forEach(([cls, txt]) => tip.append('div').attr('class', cls || null).text(txt));
+const tw = tip.node().offsetWidth, W = el.clientWidth;
+tip.style('left', Math.min(Math.max(0, x + 12), W - tw) + 'px').style('top', Math.max(0, y - 10) + 'px');
+}
+function hover(sel, F, el, linesFn) {
+sel.on('pointerenter pointermove', (ev, d) => { const [ex, ey] = d3.pointer(ev, el); showTip(F.tip, el, ex, ey, linesFn(d)); })
+.on('pointerleave', () => F.tip.style('display', 'none'));
+}
+function legend(el, items) {
+el.replaceChildren(...items.map(([label, c]) => { const sp = document.createElement('span'); const ic = document.createElement('i'); ic.style.background = c; sp.append(ic, label); return sp; }));
+}
+// 색 고정: 60대 이상 파랑, 20대(이하) 주황, 나머지 회색 / 세그먼트 6색
+const AGE_COL = { '20대 이하': '#f47230', '20대': '#f47230', '30대': '#8f99a3', '40대': '#b3bbc3', '50대': '#d3d8dd', '60대 이상': '#257de0' };
+const SEG = ['시장·장보기형', '오피스 외식형', '학원가 가족형', '2030 나이트형', '병원·생활형', '쇼핑·카페형'];
+const SEG_COL = { '시장·장보기형': '#00a383', '오피스 외식형': '#6a5acd', '학원가 가족형': '#f2a600', '2030 나이트형': '#e0475b', '병원·생활형': '#4aa3df', '쇼핑·카페형': '#ee7fac' };
+return { f1, f2, int, guard, stat, frame, showTip, hover, legend, AGE_COL, SEG, SEG_COL };
+})();
+</script>
+<script>
+(function () {
+const pct1 = (v) => d3.format('.1f')(v) + '%';
+const sgn0 = (v) => (v > 0 ? '+' : '') + d3.format('.0f')(v) + '%';
+const S = [
+['s-60q0', 's60_q0', pct1], ['s-60qN', 's60_qN', pct1], ['s-20q0', 's20_q0', pct1], ['s-20qN', 's20_qN', pct1],
+['s-cafe20', 'g_cafe_20', sgn0], ['s-cafe60', 'g_cafe_60', sgn0], ['s-grow20', 'grow_share_20', (v) => d3.format('.0f')(v) + '%'],
+['k-60', 's60_qN', pct1], ['k-60b', 's60_q0', pct1], ['k-idx', 'idxL_60대 이상', PF.f2], ['k-idxb', 'idx23_60대 이상', PF.f2],
+['k-ind', 'ind_up', PF.int], ['k-indn', 'ind_n', PF.int], ['k-night', 't21_L', pct1], ['k-nightb', 't21_23', pct1],
+['h-sl', 's60_slope_y', PF.f1], ['h-f0', 'flo60_23', pct1], ['h-f1', 'flo60_L', pct1],
+['h-c0', 's60b_커피-음료', pct1], ['h-c1', 's60l_커피-음료', pct1], ['h-p0', 's60b_호프-간이주점', pct1], ['h-p1', 's60l_호프-간이주점', pct1],
+['h-m0', 't06_23', pct1], ['h-m1', 't06_L', pct1], ['h-rho', 'rho_60_morning', PF.f2], ['h-t0', 'top10_20_23', pct1], ['h-t1', 'top10_20_L', pct1],
+['sil', 'sil6', PF.f2], ['lim-g', 'g_total', PF.f1],
+];
+S.forEach(([name, field, fmt]) => dash.draw(name, (el) => PF.stat(el, field, fmt)));
+// 페르소나 카드 숫자
+const P = [['pm1', '시장·장보기형', 's60'], ['pm2', '시장·장보기형', 'growth'], ['po1', '오피스 외식형', 'female'], ['po2', '오피스 외식형', 'growth'],
+['pa1', '학원가 가족형', 'weekend'], ['pa2', '학원가 가족형', 'growth'], ['pn1', '2030 나이트형', 's20'], ['pn2', '2030 나이트형', 'growth'],
+['pc1', '병원·생활형', 's60'], ['pc2', '병원·생활형', 'growth'], ['ps1', '쇼핑·카페형', 'female'], ['ps2', '쇼핑·카페형', 'growth']];
+P.forEach(([name, seg, field]) => dash.draw(name, (el) => {
+el.classList.remove('dash-skeleton');
+const s = dash.data('segments'); const r = s.status === 'ok' ? s.data.find((d) => d.segment === seg) : null;
+if (!r) { el.textContent = '—'; return; }
+const v = +r[field]; el.textContent = field === 'growth' ? (v > 0 ? '+' : '') + PF.f1(v) : PF.f1(v);
+}));
+const AGES = ['20대 이하', '30대', '40대', '50대', '60대 이상'];
+dash.draw('lg-age', (el) => PF.legend(el, AGES.map((a) => [a, PF.AGE_COL[a]])));
+dash.draw('lg-seg', (el) => PF.legend(el, PF.SEG.map((s) => [s, PF.SEG_COL[s]])));
+const GG = ['서울 상권 전체', '커피-음료', '호프-간이주점'], GOP = [0.45, 1, 0.75];
+dash.draw('lg-growth', (el) => PF.legend(el, GG.map((g, i) => [g, `rgba(37,125,224,${GOP[i]})`])));
+// 1. 연령대 비중 추이
+dash.draw('age', (el) => {
+if (!PF.guard(el, ['age_trend'])) return;
+const rows = dash.data('age_trend').data.map((r) => ({ q: +r.quarter, label: r.label, age: r.age, v: +r.share }));
+const qs = [...new Set(rows.map((r) => r.q))].sort();
+const mg = { t: 12, r: 92, b: 28, l: 36 }; const F = PF.frame(el, 320, mg);
+const x = d3.scalePoint().domain(qs).range([0, F.iw]);
+const y = d3.scaleLinear().domain([8, 28]).range([F.ih, 0]);
+F.g.append('g').attr('class', 'pf-grid').call(d3.axisLeft(y).ticks(5).tickSize(-F.iw).tickFormat(''));
+const step = F.iw < 420 ? 8 : 4;
+F.g.append('g').attr('transform', `translate(0,${F.ih})`).call(d3.axisBottom(x).tickValues(qs.filter((q, i) => i % step === 0)).tickFormat((q) => `${String(q).slice(2, 4)}년 ${String(q)[4]}Q`));
+F.g.append('g').call(d3.axisLeft(y).ticks(5).tickFormat((v) => v + '%'));
+AGES.forEach((a) => {
+const d = rows.filter((r) => r.age === a).sort((p, q) => p.q - q.q); const hi = a === '60대 이상' || a === '20대 이하';
+F.g.append('path').datum(d).attr('fill', 'none').style('stroke', PF.AGE_COL[a]).attr('stroke-width', hi ? 2.6 : 1.4).attr('d', d3.line().x((r) => x(r.q)).y((r) => y(r.v)));
+const last = d[d.length - 1];
+F.g.append('text').attr('class', 'pf-lab').attr('x', F.iw + 6).attr('y', y(last.v) + 4).style('fill', hi ? PF.AGE_COL[a] : 'var(--cds-text-secondary)').style('font-weight', hi ? 600 : 400).text(`${a} ${PF.f1(last.v)}%`);
+});
+F.svg.attr('aria-label', '연령대별 매출 비중 추이. 60대 이상이 1위로 올라섬');
+const cross = F.g.append('line').attr('y1', 0).attr('y2', F.ih).style('stroke', 'var(--cds-chart-axis)').style('display', 'none');
+F.svg.append('rect').attr('x', mg.l).attr('y', mg.t).attr('width', F.iw).attr('height', F.ih).attr('fill', 'transparent')
+.on('pointermove', (ev) => {
+const [px] = d3.pointer(ev, F.g.node()); const i = Math.max(0, Math.min(qs.length - 1, Math.round(px / (F.iw / (qs.length - 1)))));
+const q = qs[i]; cross.style('display', null).attr('x1', x(q)).attr('x2', x(q));
+const at = rows.filter((r) => r.q === q); const [ex, ey] = d3.pointer(ev, el);
+PF.showTip(F.tip, el, ex, ey, [['pf-tip-h', at[0].label], ...AGES.slice().reverse().map((a) => [null, `${a}: ${PF.f1(at.find((r) => r.age === a).v)}%`])]);
+})
+.on('pointerleave', () => { cross.style('display', 'none'); F.tip.style('display', 'none'); });
+});
+// dumbbell 공용
+function dumbbell(el, rows, opt) {
+const mg = { t: 8, r: 70, b: 30, l: opt.left }; const F = PF.frame(el, Math.max(200, rows.length * opt.row + 40), mg);
+const x = d3.scaleLinear().domain(opt.domain).range([0, F.iw]); const y = d3.scaleBand().domain(rows.map((r) => r.k)).range([0, F.ih]).padding(0.4);
+F.g.append('g').attr('class', 'pf-grid').call(d3.axisBottom(x).ticks(5).tickSize(F.ih).tickFormat(''));
+F.g.append('g').attr('transform', `translate(0,${F.ih})`).call(d3.axisBottom(x).ticks(Math.max(3, Math.floor(F.iw / 70))).tickFormat(opt.tick));
+F.g.append('g').call(d3.axisLeft(y).tickSize(0)).select('.domain').remove();
+if (opt.ref != null) F.g.append('line').attr('x1', x(opt.ref)).attr('x2', x(opt.ref)).attr('y1', 0).attr('y2', F.ih).style('stroke', 'var(--cds-chart-reference)').attr('stroke-dasharray', '4,3');
+const gs = F.g.selectAll(null).data(rows).join('g').attr('transform', (r) => `translate(0,${y(r.k) + y.bandwidth() / 2})`);
+gs.append('line').attr('x1', (r) => x(r.a)).attr('x2', (r) => x(r.b)).style('stroke', (r) => r.c).style('opacity', 0.45).attr('stroke-width', 3);
+gs.append('circle').attr('cx', (r) => x(r.a)).attr('r', 5).style('fill', 'var(--color-panel)').style('stroke', (r) => r.c).attr('stroke-width', 2);
+gs.append('circle').attr('cx', (r) => x(r.b)).attr('r', 5).style('fill', (r) => r.c);
+gs.append('text').attr('class', 'pf-lab').attr('x', (r) => x(Math.max(r.a, r.b)) + 9).attr('y', 4).text((r) => opt.lab(r));
+PF.hover(gs, F, el, opt.tip);
+F.svg.attr('aria-label', opt.aria);
+}
+dash.draw('wallet', (el) => {
+if (!PF.guard(el, ['wallet'])) return;
+const rows = dash.data('wallet').data.map((r) => ({ k: r.age, a: +r.idx_2023, b: +r.idx_last, c: PF.AGE_COL[r.age], fs: +r.flo_last, ss: +r.sales_last }));
+dumbbell(el, rows, { left: 64, row: 40, domain: [0.4, 1.6], ref: 1, tick: PF.f1, lab: (r) => `${PF.f2(r.a)} → ${PF.f2(r.b)}`,
+tip: (r) => [['pf-tip-h', r.k], [null, `소비 지수 ${PF.f2(r.a)} → ${PF.f2(r.b)}`], [null, `최근 유동인구 비중 ${PF.f1(r.fs)}%`], [null, `최근 매출 비중 ${PF.f1(r.ss)}%`]],
+aria: '연령대별 소비 지수, 60대 이상 0.87에서 1.06으로 상승' });
+});
+dash.draw('industry', (el) => {
+if (!PF.guard(el, ['industry'])) return;
+const rows = dash.data('industry').data.map((r) => ({ k: r.industry, a: +r.s60_2023, b: +r.s60_last, s20: +r.s20_last, c: PF.AGE_COL['60대 이상'] }));
+dumbbell(el, rows, { left: 92, row: 30, domain: [4, 30], tick: (v) => v + '%', lab: (r) => `+${PF.f1(r.b - r.a)}%p`,
+tip: (r) => [['pf-tip-h', r.k], [null, `60대 이상 ${PF.f1(r.a)}% → ${PF.f1(r.b)}%`], [null, `최근 20대 이하 비중 ${PF.f1(r.s20)}%`]],
+aria: '업종별 60대 이상 매출 비중 변화' });
+});
+// 4. 연령대별 매출 증감률
+dash.draw('growth', (el) => {
+if (!PF.guard(el, ['growth'])) return;
+const rows = dash.data('growth').data.map((r) => ({ age: r.age, g: r.group, v: +r.growth }));
+const mg = { t: 16, r: 8, b: 28, l: 40 }; const F = PF.frame(el, 300, mg);
+const x0 = d3.scaleBand().domain(AGES).range([0, F.iw]).padding(0.2); const x1 = d3.scaleBand().domain(GG).range([0, x0.bandwidth()]).padding(0.08);
+const y = d3.scaleLinear().domain([-40, 40]).range([F.ih, 0]);
+F.g.append('g').attr('class', 'pf-grid').call(d3.axisLeft(y).ticks(8).tickSize(-F.iw).tickFormat(''));
+F.g.append('g').call(d3.axisLeft(y).ticks(8).tickFormat((v) => v + '%'));
+F.g.append('g').attr('transform', `translate(0,${F.ih})`).call(d3.axisBottom(x0).tickSize(0)).select('.domain').remove();
+F.g.append('line').attr('x1', 0).attr('x2', F.iw).attr('y1', y(0)).attr('y2', y(0)).style('stroke', 'var(--cds-chart-axis)');
+const b = F.g.selectAll(null).data(rows).join('rect').attr('x', (r) => x0(r.age) + x1(r.g)).attr('width', x1.bandwidth())
+.attr('y', (r) => y(Math.max(0, r.v))).attr('height', (r) => Math.abs(y(r.v) - y(0))).style('fill', (r) => PF.AGE_COL[r.age]).style('opacity', (r) => GOP[GG.indexOf(r.g)]);
+if (F.iw > 360) F.g.selectAll(null).data(rows).join('text').attr('class', 'pf-lab').attr('text-anchor', 'middle').attr('x', (r) => x0(r.age) + x1(r.g) + x1.bandwidth() / 2)
+.attr('y', (r) => (r.v >= 0 ? y(r.v) - 4 : y(r.v) + 12)).style('font-size', '10px').text((r) => d3.format('+.0f')(r.v));
+PF.hover(b, F, el, (r) => [['pf-tip-h', `${r.g} · ${r.age}`], [null, `2023년 대비 ${d3.format('+.1f')(r.v)}%`]]);
+F.svg.attr('aria-label', '연령대별 매출 증감률. 카페 20대 이하 감소, 60대 이상 증가');
+});
+// 5. 시간대 비중 변화 (작은 그림 4개)
+dash.draw('time', (el) => {
+if (!PF.guard(el, ['time'])) return;
+const rows = dash.data('time').data.map((r) => ({ slot: r.slot, g: r.group, v: +r.change_pp }));
+const groups = [...new Set(rows.map((r) => r.g))]; const slots = [...new Set(rows.map((r) => r.slot))];
+const W = Math.max(280, el.clientWidth); const cols = W < 560 ? 2 : 4; const cw = W / cols; const ch = 190; const rowsN = Math.ceil(groups.length / cols);
+el.replaceChildren();
+const svg = d3.select(el).append('svg').attr('height', ch * rowsN).attr('viewBox', `0 0 ${W} ${ch * rowsN}`).attr('role', 'img').attr('aria-label', '업종별 시간대 매출 비중 변화. 밤 9시 이후 감소');
+const tip = d3.select(el).append('div').attr('class', 'pf-tip').style('display', 'none'); const F = { tip };
+const y = d3.scaleLinear().domain([-4, 2.6]).range([ch - 40, 22]);
+groups.forEach((gname, i) => {
+const gx = (i % cols) * cw, gy = Math.floor(i / cols) * ch; const g = svg.append('g').attr('transform', `translate(${gx + (i % cols === 0 ? 30 : 8)},${gy})`);
+const iw = cw - (i % cols === 0 ? 38 : 16); const x = d3.scaleBand().domain(slots).range([0, iw]).padding(0.2);
+g.append('text').attr('class', 'pf-lab').attr('y', 12).style('font-weight', 600).text(gname);
+if (i % cols === 0) g.append('g').call(d3.axisLeft(y).ticks(5).tickFormat((v) => v));
+g.append('g').attr('transform', `translate(0,${ch - 40})`).call(d3.axisBottom(x).tickSize(0).tickFormat((s) => s.replace('시', ''))).select('.domain').remove();
+g.append('line').attr('x1', 0).attr('x2', iw).attr('y1', y(0)).attr('y2', y(0)).style('stroke', 'var(--cds-chart-axis)');
+const d = rows.filter((r) => r.g === gname);
+const b = g.selectAll(null).data(d).join('rect').attr('x', (r) => x(r.slot)).attr('width', x.bandwidth()).attr('y', (r) => y(Math.max(0, r.v))).attr('height', (r) => Math.abs(y(r.v) - y(0)))
+.style('fill', (r) => (r.v >= 0 ? '#257de0' : '#f47230'));
+g.selectAll(null).data(d).join('text').attr('class', 'pf-lab').attr('text-anchor', 'middle').style('font-size', '10px').attr('x', (r) => x(r.slot) + x.bandwidth() / 2)
+.attr('y', (r) => (r.v >= 0 ? y(r.v) - 3 : y(r.v) + 11)).text((r) => d3.format('+.1f')(r.v));
+PF.hover(b, F, el, (r) => [['pf-tip-h', `${gname} · ${r.slot}`], [null, `비중 변화 ${d3.format('+.2f')(r.v)}%p`]]);
+});
+});
+// 지도 공용: 상권 중심 좌표(TM, 미터)를 화면에 맞춘다
+function mapFrame(el, pts) {
+const W = Math.max(280, el.clientWidth); const xs = d3.extent(pts, (p) => +p.x), ys = d3.extent(pts, (p) => +p.y);
+const H = Math.round(Math.min(560, W * (ys[1] - ys[0]) / (xs[1] - xs[0])));
+const F = PF.frame(el, H, { t: 6, r: 6, b: 6, l: 6 });
+const k = Math.min(F.iw / (xs[1] - xs[0]), F.ih / (ys[1] - ys[0])); const ox = (F.iw - k * (xs[1] - xs[0])) / 2;
+F.px = (p) => ox + (p.x - xs[0]) * k; F.py = (p) => F.ih - (p.y - ys[0]) * k; F.k = W / 900; return F;
+}
+dash.draw('youth', (el) => {
+if (!PF.guard(el, ['youth', 'seg_map'])) return;
+const bg = dash.data('seg_map').data; const rows = dash.data('youth').data.map((r) => ({ ...r, x: +r.x, y: +r.y, g: +r.growth, s: +r.sales_last_eok }));
+const F = mapFrame(el, bg.map((p) => ({ x: +p.x, y: +p.y })));
+F.g.selectAll(null).data(bg).join('circle').attr('cx', (p) => F.px({ x: +p.x, y: +p.y })).attr('cy', (p) => F.py({ x: +p.x, y: +p.y })).attr('r', 1.4).style('fill', 'var(--cds-chart-grid)');
+const col = d3.scaleDiverging(d3.interpolateRdBu).domain([50, 0, -50]);
+const c = F.g.selectAll(null).data(rows.sort((a, b) => b.s - a.s)).join('circle').attr('cx', F.px).attr('cy', F.py).attr('r', (r) => (Math.sqrt(r.s) * 0.35 + 2) * Math.max(0.6, F.k))
+.style('fill', (r) => col(Math.max(-50, Math.min(50, r.g)))).style('stroke', 'var(--color-panel)').attr('stroke-width', 0.5);
+PF.hover(c, F, el, (r) => [['pf-tip-h', `${r.name} (${r.gu})`], [null, `20대 이하 매출 ${d3.format('+.0f')(r.g)}%`], [null, `최근 4분기 ${PF.int(r.s)}억 원`]]);
+F.svg.attr('aria-label', '20대 이하 매출 증감 지도. 대부분 감소, 성수·용산·동묘 등 증가');
+});
+dash.draw('hot', (tb) => {
+const s = dash.data('youth_hot'); tb.replaceChildren(); if (s.status !== 'ok') return;
+s.data.forEach((r) => { const tr = document.createElement('tr'); [r.name, r.gu, d3.format('+.0f')(+r.growth), PF.int(+r.sales_eok)].forEach((v) => { const td = document.createElement('td'); td.textContent = v; tr.append(td); }); tb.append(tr); });
+});
+// 7. 세그먼트 히트맵
+dash.draw('seg-heat', (el) => {
+if (!PF.guard(el, ['seg_profile'])) return;
+const rows = dash.data('seg_profile').data; const feats = [...new Set(rows.map((r) => r.feature))];
+const W = Math.max(280, el.clientWidth); const narrow = W < 640; const left = narrow ? 92 : 110; const cw = Math.max(26, (W - left - 8) / feats.length);
+const mg = { t: 8, r: 8, b: 64, l: left }; const F = PF.frame(el, PF.SEG.length * 34 + mg.t + mg.b, mg);
+const x = d3.scaleBand().domain(feats).range([0, cw * feats.length]); const y = d3.scaleBand().domain(PF.SEG).range([0, F.ih]).padding(0.04);
+const col = d3.scaleDiverging(d3.interpolateRdBu).domain([2, 0, -2]);
+const cells = F.g.selectAll(null).data(rows).join('g').attr('transform', (r) => `translate(${x(r.feature)},${y(r.segment)})`);
+cells.append('rect').attr('width', x.bandwidth() - 1).attr('height', y.bandwidth()).style('fill', (r) => col(Math.max(-2, Math.min(2, +r.z))));
+cells.append('text').attr('x', x.bandwidth() / 2).attr('y', y.bandwidth() / 2 + 4).attr('text-anchor', 'middle').style('font-size', '10px')
+.style('fill', (r) => (Math.abs(+r.z) > 1.2 ? '#fff' : '#222')).text((r) => d3.format('.0f')(+r.value));
+F.g.append('g').call(d3.axisLeft(y).tickSize(0)).call((g) => g.select('.domain').remove()).selectAll('text').style('fill', (s) => PF.SEG_COL[s]).style('font-weight', 600);
+F.g.append('g').attr('transform', `translate(0,${F.ih})`).call(d3.axisBottom(x).tickSize(0)).call((g) => g.select('.domain').remove())
+.selectAll('text').attr('transform', 'rotate(-40)').style('text-anchor', 'end').attr('dx', '-4').attr('dy', '6');
+PF.hover(cells, F, el, (r) => [['pf-tip-h', `${r.segment} · ${r.feature}`], [null, `비중 ${PF.f1(+r.value)}%`], [null, `서울 평균 대비 ${d3.format('+.1f')(+r.z)} 표준편차`]]);
+F.svg.attr('aria-label', '세그먼트별 연령·시간·업종 프로파일 히트맵');
+});
+dash.draw('seg-map', (el) => {
+if (!PF.guard(el, ['seg_map'])) return;
+const rows = dash.data('seg_map').data.map((r) => ({ ...r, x: +r.x, y: +r.y, s: +r.sales_eok }));
+const F = mapFrame(el, rows);
+const c = F.g.selectAll(null).data(rows.sort((a, b) => b.s - a.s)).join('circle').attr('cx', F.px).attr('cy', F.py).attr('r', (r) => (Math.sqrt(r.s) * 0.16 + 1.5) * Math.max(0.6, F.k))
+.style('fill', (r) => PF.SEG_COL[r.segment]).style('opacity', 0.85).style('stroke', 'var(--color-panel)').attr('stroke-width', 0.4);
+PF.hover(c, F, el, (r) => [['pf-tip-h', `${r.name} (${r.gu})`], [null, r.segment], [null, `최근 4분기 매출 ${PF.int(r.s)}억 원`]]);
+F.svg.attr('aria-label', '서울 상권 세그먼트 지도');
+});
+dash.draw('seg-growth', (el) => {
+if (!PF.guard(el, ['segments'])) return;
+const rows = dash.data('segments').data.map((r) => ({ ...r, g: +r.growth, d: +r.d60, sh: +r.sales_share }));
+const mg = { t: 14, r: 16, b: 40, l: 40 }; const F = PF.frame(el, 320, mg);
+const x = d3.scaleLinear().domain([0, 7.5]).range([0, F.iw]); const y = d3.scaleLinear().domain([-4, 10]).range([F.ih, 0]);
+F.g.append('g').attr('class', 'pf-grid').call(d3.axisLeft(y).ticks(6).tickSize(-F.iw).tickFormat(''));
+F.g.append('g').attr('transform', `translate(0,${F.ih})`).call(d3.axisBottom(x).ticks(5).tickFormat((v) => '+' + v + '%p'));
+F.g.append('g').call(d3.axisLeft(y).ticks(6).tickFormat((v) => v + '%'));
+const st = dash.data('stats'); const avg = st.status === 'ok' ? +st.data[0].g_total : null;
+if (avg != null) { F.g.append('line').attr('x1', 0).attr('x2', F.iw).attr('y1', y(avg)).attr('y2', y(avg)).style('stroke', 'var(--cds-chart-reference)').attr('stroke-dasharray', '4,3');
+F.g.append('text').attr('class', 'pf-axis-label').attr('x', 4).attr('y', y(avg) - 4).text(`서울 전체 +${PF.f1(avg)}%`); }
+F.g.append('text').attr('class', 'pf-axis-label').attr('x', F.iw).attr('y', F.ih + 34).attr('text-anchor', 'end').text('60대 이상 비중 변화 →');
+const r0 = d3.scaleSqrt().domain([0, 35]).range([0, 26]);
+const c = F.g.selectAll(null).data(rows).join('circle').attr('cx', (r) => x(r.d)).attr('cy', (r) => y(r.g)).attr('r', (r) => r0(r.sh)).style('fill', (r) => PF.SEG_COL[r.segment]).style('opacity', 0.85);
+F.g.selectAll(null).data(rows).join('text').attr('class', 'pf-lab').attr('x', (r) => x(r.d) + r0(r.sh) + 4).attr('y', (r) => y(r.g) + 4).style('fill', (r) => PF.SEG_COL[r.segment]).style('font-weight', 600)
+.attr('text-anchor', (r) => (x(r.d) > F.iw * 0.75 ? 'end' : 'start')).attr('dx', (r) => (x(r.d) > F.iw * 0.75 ? -2 * r0(r.sh) - 8 : 0)).text((r) => r.segment);
+PF.hover(c, F, el, (r) => [['pf-tip-h', r.segment], [null, `매출 ${d3.format('+.1f')(r.g)}% (2023년 대비)`], [null, `60대 이상 비중 ${PF.f1(+r.s60)}% (+${PF.f1(r.d)}%p)`], [null, `상권 ${r.n}곳 · 매출 비중 ${PF.f1(r.sh)}%`]]);
+F.svg.attr('aria-label', '세그먼트별 매출 증감률과 60대 이상 비중 변화');
+});
+})();
+</script>
