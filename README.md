@@ -2,7 +2,7 @@
 
 > 서울시 상권 추정매출 48만 행(상권 1,598곳 × 63개 업종 × 22개 분기)으로 "누가, 언제, 어디서 쓰는지"의 변화를 찾고, 상권을 6가지 소비자 유형으로 나눠 타깃·페르소나·마케팅 실행안을 도출한 개인 프로젝트
 
-**바로 보기:** [인터랙티브 웹 페이지](https://claude.ai/artifact/RBQ9TB5dDXqJ7XUM2Yxu2p) · [요약 PDF](서울_상권_소비자_세그먼트_포트폴리오.pdf) · [분석 노트북](seoul_consumer_segments.ipynb) · [노트북 HTML](seoul_consumer_segments.html) · [데이터 수집 코드](scripts/collect_seoul.py)
+**바로 보기:** [인터랙티브 웹 페이지](https://claude.ai/artifact/RBQ9TB5dDXqJ7XUM2Yxu2p) · [분석 노트북](seoul_consumer_segments.ipynb) · [노트북 HTML](seoul_consumer_segments.html) · [데이터 수집 코드](scripts/collect_seoul.py)
 
 | 데이터 | 범위 | 도구 | 역할 |
 |---|---|---|---|
@@ -110,11 +110,10 @@
 ```
 ├── README.md
 ├── seoul_consumer_segments.ipynb / .html   분석 노트북 (실행 결과 포함)
-├── 서울_상권_소비자_세그먼트_포트폴리오.pdf   요약 PDF
 ├── data/            수집한 원자료 (추정매출 parquet, 유동인구, 상권 영역)
 ├── figures/         차트 9개
 ├── portfolio_data/  웹 페이지용 집계 (csv, web/*.json, stats.json)
-└── scripts/         collect_seoul.py(수집) · build_notebook.py(노트북 생성) · export_web.py · make_pdf.py
+└── scripts/         collect_seoul.py(수집) · build_notebook.py(노트북 생성) · export_web.py
 ```
 
 재현: `pip install -r requirements.txt` → `python scripts/collect_seoul.py data` → `python scripts/build_notebook.py && jupyter nbconvert --to notebook --execute --inplace seoul_consumer_segments.ipynb`

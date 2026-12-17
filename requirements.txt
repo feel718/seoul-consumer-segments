@@ -9,4 +9,3 @@ pyshp
 nbformat
 nbconvert
 ipykernel
-weasyprint

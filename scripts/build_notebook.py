@@ -398,7 +398,7 @@ md("""
 모든 세그먼트에서 60대 이상 비중이 커졌고, 이미 시니어 비중이 가장 높던 시장·장보기형에서 +6.6%p로 가장 빨리 커졌습니다.
 """)
 code("""
-# 웹 페이지와 PDF가 쓰는 집계 파일 저장
+# 웹 페이지가 쓰는 집계 파일 저장
 os.makedirs(OUT, exist_ok=True)
 sh.round(2).to_csv(OUT + 'age_share_quarterly.csv'); idx.round(3).to_csv(OUT + 'wallet_index.csv')
 pd.DataFrame({'60대 이상_2023': s60['2023'], '60대 이상_최근': s60['최근'], '20대 이하_최근': s20['최근'], '매출_최근_억원': tot['최근'] / 1e8}).round(2).to_csv(OUT + 'industry_age.csv')
